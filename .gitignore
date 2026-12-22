@@ -1,0 +1,25 @@
+node_modules/
+.env
+.env.*
+*.log
+__pycache__/
+*.pyc
+venv/
+.venv/
+.vscode/
+.DS_Store
+
+# Sessão WhatsApp (Baileys) — NUNCA commitar
+auth_info_baileys/
+auth_info/
+sessions/
+session/
+*.session
+*.session-journal
+creds.json
+# Runtime
+*.tmp
+*.bak
+.nomedia
+# Sessão do WhatsApp (Baileys) — NUNCA commitar
+baileys/
