@@ -19,7 +19,6 @@ const {
   OWNER_NUMBER,
   ASSETS_DIR,
   TIMEOUT_IN_MILLISECONDS_BY_ACTION,
-  API_TOKEN,
 } = require("../config");
 const axios = require("axios");
 const { errorLog } = require("./terminal");
@@ -256,13 +255,11 @@ Envie um vídeo menor!`
   };
 
   const audioFromURL = async (url) => {
-    const token = String(API_TOKEN || "").trim();
     try {
       const response = await axios.get(url, {
         responseType: "arraybuffer",
         timeout: 60000,
         headers: {
-          ...(token ? { "x-api-key": token } : {}),
           "User-Agent": "Mozilla/5.0",
         },
       });

@@ -40,12 +40,6 @@ O **Bereshit Bot ☁︎** é um projeto Open Source construído com o objetivo d
     <a href="#" title="Yarn"><img src="https://cdn.simpleicons.org/yarn/2188B6" alt="Yarn" width="45" height="45" /></a>
     &nbsp;&nbsp;
     <a href="#" title="Axios"><img src="https://cdn.simpleicons.org/axios/5A29E4" alt="Axios" width="45" height="45" /></a>
-    &nbsp;&nbsp;
-    <a href="https://github.com/Bes-js/herc.ai" title="Herc.ai">
-  <img src="https://api.iconify.design/mdi/brain.svg?color=%23A78BFA" alt="Herc.ai" width="45" height="45" />
-</a>
-    &nbsp;&nbsp;
-    <a href="#" title="Poorplix API"><img src="https://cdn.simpleicons.org/rocket/FF6600" alt="Poorplix API" width="45" height="45" /></a>
 </div>
 
 <br />
@@ -58,25 +52,24 @@ O **Bereshit Bot ☁︎** é um projeto Open Source construído com o objetivo d
       <th align="left">Função</th>
       <th align="center">Online?</th>
       <th align="center">Contexto</th>
-      <th align="center">Requer API?</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">Desligar o bot no grupo</td><td align="center">✅</td><td align="center">Dono</td><td align="center">❌</td></tr>
-    <tr><td align="left">Ligar o bot no grupo</td><td align="center">✅</td><td align="center">Dono</td><td align="center">❌</td></tr>
-    <tr><td align="left">Anti link</td><td align="center">✅</td><td align="center">Admin</td><td align="center">❌</td></tr>
-    <tr><td align="left">Banir membros</td><td align="center">✅</td><td align="center">Admin</td><td align="center">❌</td></tr>
-    <tr><td align="left">Ligar/desligar boas vindas</td><td align="center">✅</td><td align="center">Admin</td><td align="center">❌</td></tr>
-    <tr><td align="left">Marcar todos</td><td align="center">✅</td><td align="center">Admin</td><td align="center">❌</td></tr>
-    <tr><td align="left">Busca CEP</td><td align="center">✅</td><td align="center">Membro</td><td align="center">❌</td></tr>
-    <tr><td align="left">Figurinha de texto animada</td><td align="center">✅</td><td align="center">Membro</td><td align="center">✅</td></tr>
-    <tr><td align="left">Figurinha de texto</td><td align="center">✅</td><td align="center">Membro</td><td align="center">✅</td></tr>
-    <tr><td align="left">Geração de imagens com IA</td><td align="center">✅</td><td align="center">Membro</td><td align="center">❌</td></tr>
-    <tr><td align="left">GPT 4</td><td align="center">✅</td><td align="center">Membro</td><td align="center">✅</td></tr>
-    <tr><td align="left">Ping</td><td align="center">✅</td><td align="center">Membro</td><td align="center">❌</td></tr>
-    <tr><td align="left">Play áudio</td><td align="center">✅</td><td align="center">Membro</td><td align="center">✅</td></tr>
-    <tr><td align="left">Play vídeo</td><td align="center">✅</td><td align="center">Membro</td><td align="center">✅</td></tr>
-    <tr><td align="left">Sticker</td><td align="center">✅</td><td align="center">Membro</td><td align="center">❌</td></tr>
+    <tr><td align="left">Desligar o bot no grupo</td><td align="center">✅</td><td align="center">Dono</td></tr>
+    <tr><td align="left">Ligar o bot no grupo</td><td align="center">✅</td><td align="center">Dono</td></tr>
+    <tr><td align="left">Anti link</td><td align="center">✅</td><td align="center">Admin</td></tr>
+    <tr><td align="left">Banir membros</td><td align="center">✅</td><td align="center">Admin</td></tr>
+    <tr><td align="left">Ligar/desligar boas vindas</td><td align="center">✅</td><td align="center">Admin</td></tr>
+    <tr><td align="left">Marcar todos</td><td align="center">✅</td><td align="center">Admin</td></tr>
+    <tr><td align="left">Busca CEP</td><td align="center">✅</td><td align="center">Membro</td></tr>
+    <tr><td align="left">Figurinha de texto animada</td><td align="center">✅</td><td align="center">Membro</td></tr>
+    <tr><td align="left">Figurinha de texto</td><td align="center">✅</td><td align="center">Membro</td></tr>
+    <tr><td align="left">Geração de imagens com IA</td><td align="center">✅</td><td align="center">Membro</td></tr>
+    <tr><td align="left">GPT 4</td><td align="center">✅</td><td align="center">Membro</td></tr>
+    <tr><td align="left">Ping</td><td align="center">✅</td><td align="center">Membro</td></tr>
+    <tr><td align="left">Play áudio</td><td align="center">✅</td><td align="center">Membro</td></tr>
+    <tr><td align="left">Play vídeo</td><td align="center">✅</td><td align="center">Membro</td></tr>
+    <tr><td align="left">Sticker</td><td align="center">✅</td><td align="center">Membro</td></tr>
   </tbody>
 </table>
 
@@ -218,18 +211,6 @@ npm start
 Pronto! O Bereshit Bot ☁︎ está online.
 
 </details>
-
-<br />
-
-Comandos que necessitam de API
-
-Alguns comandos precisam de uma chave de API para funcionar. Edite a linha 34 do arquivo config.js e cole seu token:
-
-```js
-exports.POORPLIX_API_TOKEN = "seu_token_aqui";
-```
-
-Para obter seu token, acesse a plataforma Poorplix API e crie sua conta gratuitamente em breve.
 
 <br />
 
