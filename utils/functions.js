@@ -255,35 +255,42 @@ Envie um vídeo menor!`
   };
 
   const audioFromURL = async (url) => {
-    try {
-      const response = await axios.get(url, {
-        responseType: "arraybuffer",
-        timeout: 60000,
-        headers: {
-          "User-Agent": "Mozilla/5.0",
-        },
-      });
-
-      return await bereshit.sendMessage(
-        from,
-        {
-          audio: Buffer.from(response.data),
-          mimetype: "audio/mpeg",
-          ptt: false,
-        },
-        { quoted: info }
-      );
-    } catch {
-      return await bereshit.sendMessage(
-        from,
-        {
-          audio: { url },
-          mimetype: "audio/mpeg",
-          ptt: false,
-        },
-        { url, quoted: info }
-      );
+    if (!url || typeof url !== "string") {
+      await bereshit.sendMessage(from, { text: `${BOT_EMOJI} URL inválida.` }, { quoted: info });
+      return null;
     }
+    const ua = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36";
+    let lastErr;
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await axios.get(url, {
+          responseType: "arraybuffer",
+          timeout: 30000,
+          maxRedirects: 5,
+          validateStatus: (s) => s >= 200 && s < 400,
+          headers: {
+            "User-Agent": ua,
+            "Accept": "audio/*,video/*,application/octet-stream,*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9",
+            "Referer": "https://www.google.com/",
+          },
+        });
+        const buf = Buffer.from(r.data);
+        if (buf.length < 512) throw new Error("resposta vazia");
+        return await bereshit.sendMessage(from, {
+          audio: buf,
+          mimetype: "audio/mpeg",
+          ptt: false,
+        }, { quoted: info });
+      } catch (e) {
+        lastErr = e;
+        await new Promise((r) => setTimeout(r, 500));
+      }
+    }
+    await bereshit.sendMessage(from, {
+      text: `${BOT_EMOJI} Não consegui baixar o áudio. Tente novamente.`,
+    }, { quoted: info });
+    return null;
   };
 
   const videoFromURL = async (url) => {
