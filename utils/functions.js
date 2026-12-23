@@ -259,6 +259,10 @@ Envie um vídeo menor!`
       await bereshit.sendMessage(from, { text: `${BOT_EMOJI} URL inválida.` }, { quoted: info });
       return null;
     }
+    const { exec } = require("node:child_process");
+    const fs = require("node:fs");
+    const os = require("node:os");
+    const path = require("node:path");
     const ua = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36";
     let lastErr;
     for (let i = 0; i < 3; i++) {
@@ -275,11 +279,28 @@ Envie um vídeo menor!`
             "Referer": "https://www.google.com/",
           },
         });
-        const buf = Buffer.from(r.data);
-        if (buf.length < 512) throw new Error("resposta vazia");
+        const rawBuf = Buffer.from(r.data);
+        if (rawBuf.length < 512) throw new Error("resposta vazia");
+
+        const tmpIn = path.join(os.tmpdir(), `in_${Date.now()}`);
+        const tmpOut = path.join(os.tmpdir(), `out_${Date.now()}.ogg`);
+        fs.writeFileSync(tmpIn, rawBuf);
+
+        await new Promise((resolve, reject) => {
+          exec(`ffmpeg -y -i "${tmpIn}" -vn -ar 48000 -ac 1 -c:a libopus -b:a 32k -avoid_negative_ts make_zero "${tmpOut}"`, (err) => {
+            if (err) reject(err); else resolve();
+          });
+        });
+
+        const outBuf = fs.readFileSync(tmpOut);
+        fs.unlinkSync(tmpIn);
+        fs.unlinkSync(tmpOut);
+
+        if (outBuf.length < 512) throw new Error("conversão falhou");
+
         return await bereshit.sendMessage(from, {
-          audio: buf,
-          mimetype: "audio/mpeg",
+          audio: outBuf,
+          mimetype: "audio/ogg; codecs=opus",
           ptt: false,
         }, { quoted: info });
       } catch (e) {
@@ -288,7 +309,7 @@ Envie um vídeo menor!`
       }
     }
     await bereshit.sendMessage(from, {
-      text: `${BOT_EMOJI} Não consegui baixar o áudio. Tente novamente.`,
+      text: `${BOT_EMOJI} Não consegui baixar ou converter o áudio. Tente novamente.`,
     }, { quoted: info });
     return null;
   };
