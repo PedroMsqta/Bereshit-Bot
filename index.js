@@ -895,7 +895,7 @@ async function runBereshit({ socket, data }) {
       case "menu":
         await successReact();
         await imageFromFile(
-          path.join(ASSETS_DIR, "images", "menu.png"),
+          path.join(ASSETS_DIR, "images", "menu.jpg"),
           `\n\n${menu()}`
         );
         break;
