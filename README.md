@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="./assets/images/menu.png" width="100%" alt="Bereshit Bot ☁︎ Banner">
+    <img src="./assets/images/menu.jpg" width="100%" alt="Bereshit Bot ☁︎ Banner">
 </div>
 
 <br />
